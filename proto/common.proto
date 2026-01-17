@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package payments.v1;
+
+// Common error details for rich error responses
+message ErrorDetail {
+  string field = 1;
+  string message = 2;
+  string code = 3;
+}
+
+// Request metadata wrapper
+message RequestMetadata {
+  string request_id = 1;
+  string correlation_id = 2;
+  string user_id = 3;
+}
+
+// Idempotency key for payment operations
+message IdempotencyKey {
+  string key = 1;
+}

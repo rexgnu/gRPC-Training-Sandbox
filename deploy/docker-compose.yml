@@ -1,0 +1,64 @@
+services:
+  user-service:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: python -m services.user_service.server
+    ports:
+      - "50051:50051"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "50051"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  wallet-service:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: python -m services.wallet_service.server
+    ports:
+      - "50052:50052"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "50052"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  fx-service:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: python -m services.fx_service.server
+    ports:
+      - "50053:50053"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "50053"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  payment-service:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: python -m services.payment_service.server
+    ports:
+      - "50054:50054"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "50054"]
+      interval: 5s
+      timeout: 3s
+      retries: 3

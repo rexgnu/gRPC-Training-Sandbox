@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package payments.v1;
+
+// PaymentService handles payment processing
+service PaymentService {
+  // InitiatePayment starts a new payment
+  rpc InitiatePayment(InitiatePaymentRequest) returns (InitiatePaymentResponse);
+  
+  // GetPaymentStatus retrieves the status of a payment
+  rpc GetPaymentStatus(GetPaymentStatusRequest) returns (GetPaymentStatusResponse);
+  
+  // StreamPaymentStatus streams payment status updates (server streaming)
+  rpc StreamPaymentStatus(StreamPaymentStatusRequest) returns (stream PaymentStatusUpdate);
+}
+
+message InitiatePaymentRequest {
+  string from_user_id = 1;
+  string to_user_id = 2;
+  string amount = 3;
+  string currency = 4;
+  string idempotency_key = 5;  // For retry safety
+  string description = 6;
+}
+
+message InitiatePaymentResponse {
+  string payment_id = 1;
+  PaymentStatus status = 2;
+  int64 created_at = 3;
+}
+
+message GetPaymentStatusRequest {
+  string payment_id = 1;
+}
+
+message GetPaymentStatusResponse {
+  Payment payment = 1;
+}
+
+message StreamPaymentStatusRequest {
+  string payment_id = 1;
+}
+
+message PaymentStatusUpdate {
+  string payment_id = 1;
+  PaymentStatus status = 2;
+  string message = 3;
+  int64 timestamp = 4;
+}
+
+message Payment {
+  string payment_id = 1;
+  string from_user_id = 2;
+  string to_user_id = 3;
+  string amount = 4;
+  string currency = 5;
+  PaymentStatus status = 6;
+  string description = 7;
+  int64 created_at = 8;
+  int64 updated_at = 9;
+}
+
+enum PaymentStatus {
+  PAYMENT_STATUS_UNSPECIFIED = 0;
+  PAYMENT_STATUS_PENDING = 1;
+  PAYMENT_STATUS_PROCESSING = 2;
+  PAYMENT_STATUS_COMPLETED = 3;
+  PAYMENT_STATUS_FAILED = 4;
+  PAYMENT_STATUS_CANCELLED = 5;
+}

@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package payments.v1;
+
+// WalletService manages wallet balances and transactions
+service WalletService {
+  // Credit adds funds to a wallet
+  rpc Credit(CreditRequest) returns (CreditResponse);
+  
+  // Debit removes funds from a wallet
+  rpc Debit(DebitRequest) returns (DebitResponse);
+  
+  // GetBalance retrieves the current balance
+  rpc GetBalance(GetBalanceRequest) returns (GetBalanceResponse);
+  
+  // BatchCredit allows client streaming of multiple credits
+  rpc BatchCredit(stream CreditRequest) returns (BatchCreditResponse);
+}
+
+message CreditRequest {
+  string user_id = 1;
+  string amount = 2;  // Decimal as string to avoid floating point issues
+  string currency = 3;
+  string reference = 4;  // Transaction reference
+}
+
+message CreditResponse {
+  string transaction_id = 1;
+  string new_balance = 2;
+  string currency = 3;
+}
+
+message DebitRequest {
+  string user_id = 1;
+  string amount = 2;
+  string currency = 3;
+  string reference = 4;
+}
+
+message DebitResponse {
+  string transaction_id = 1;
+  string new_balance = 2;
+  string currency = 3;
+}
+
+message GetBalanceRequest {
+  string user_id = 1;
+  string currency = 2;
+}
+
+message GetBalanceResponse {
+  string balance = 1;
+  string currency = 2;
+}
+
+message BatchCreditResponse {
+  int32 processed_count = 1;
+  string total_amount = 2;
+  string currency = 3;
+  repeated string transaction_ids = 4;
+}

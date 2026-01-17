@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package payments.v1;
+
+// FxService provides foreign exchange quotes
+service FxService {
+  // GetQuote retrieves an FX quote for currency conversion
+  rpc GetQuote(GetQuoteRequest) returns (GetQuoteResponse);
+}
+
+message GetQuoteRequest {
+  string from_currency = 1;
+  string to_currency = 2;
+  string amount = 3;  // Amount in from_currency
+}
+
+message GetQuoteResponse {
+  string from_currency = 1;
+  string to_currency = 2;
+  string from_amount = 3;
+  string to_amount = 4;
+  double rate = 5;
+  int64 expires_at = 6;  // Unix timestamp
+  string quote_id = 7;
+}
